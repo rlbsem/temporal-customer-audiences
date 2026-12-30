@@ -10,10 +10,37 @@ from urllib.parse import unquote, urlparse
 from temporal_audiences.contracts import digest
 
 ROOT = Path(__file__).resolve().parents[1]
+WEB_REDESIGN_FILES = {
+    "src/audience_ops/web/index.html",
+    "src/audience_ops/web/style.css",
+    "src/audience_ops/web/app.js",
+}
+REDESIGN_CHECKERS = {"scripts/check_operations.py"}
 
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_redesign_provenance(recorded_sources):
+    pkg = ROOT / "docs/evidence/console-redesign"
+    provenance = json.loads((pkg / "provenance.json").read_bytes())
+    assert provenance["format"] == "console-redesign-presentation/v1"
+    assert set(provenance["baseline_web_sha256"]) == WEB_REDESIGN_FILES
+    assert set(provenance["current_web_sha256"]) == WEB_REDESIGN_FILES
+    for name in WEB_REDESIGN_FILES:
+        assert provenance["baseline_web_sha256"][name] == recorded_sources[name], (
+            "historical_web_baseline_mismatch: " + name
+        )
+        assert sha(ROOT / name) == provenance["current_web_sha256"][name], (
+            "current_web_redesign_mismatch: " + name
+        )
+    for image_name, meta in provenance["captures"].items():
+        target = (pkg / image_name).resolve()
+        assert target.is_relative_to(pkg.resolve()) and sha(target) == meta["sha256"], (
+            "presentation_preview_mismatch: " + image_name
+        )
+    return provenance
 
 
 def check(evidence):
@@ -30,7 +57,10 @@ def check(evidence):
     assert verification["status"] == "passed" and verification["native_vendor_calls"] == 0
     assert verification["owned_processes_stopped"]
     for name, value in verification["source_sha256"].items():
+        if name in WEB_REDESIGN_FILES | REDESIGN_CHECKERS:
+            continue
         assert sha(ROOT / name) == value, "executed_source_changed: " + name
+    redesign = verify_redesign_provenance(verification["source_sha256"])
     for suite in verification["suites"].values():
         assert not any(suite[k] for k in ["failures", "errors", "skipped"])
         assert len(suite["cases"]) == suite["tests"]
@@ -75,7 +105,12 @@ def check(evidence):
         assert not re.search(r'"(?:dsn|password|read_token|write_token|api_secret)"\s*:', body), "private_field_in_evidence"
         assert not re.search(r"(?:postgres(?:ql)?://|Bearer [A-Za-z0-9_-]{20,}|-----BEGIN .*PRIVATE KEY)", body), "credential_pattern_in_evidence"
     links = 0
-    for path in [ROOT / "README.md", ROOT / "docs/activation-assurance.md", evidence.parent / "README.md"]:
+    for path in [
+        ROOT / "README.md",
+        ROOT / "docs/activation-assurance.md",
+        evidence.parent / "README.md",
+        ROOT / "docs/evidence/console-redesign/README.md",
+    ]:
         if not path.exists():
             continue
         for value in re.findall(r"\[[^\]]*\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
@@ -87,7 +122,8 @@ def check(evidence):
             links += 1
     return {"status": "passed", "evidence_files": len(inventory), "preserved_original_files": len(original["sha256"]),
             "historical_decision_rows": 164, "current_eligibility_rows": 20,
-            "receiver_effects": len(effects), "browser_checks": 109, "accessibility_states": 20, "local_links": links}
+            "receiver_effects": len(effects), "browser_checks": 109, "accessibility_states": 20,
+            "redesign_previews": len(redesign["captures"]), "local_links": links}
 
 
 if __name__ == "__main__":

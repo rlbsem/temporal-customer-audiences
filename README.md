@@ -61,7 +61,9 @@ An additive PostgreSQL operating layer now journals brand-scoped source batches 
 
 The new read-only console inspects current eligibility, original/restated history, source coverage, bounded delivery exceptions and independent destination reconciliation. All records are synthetic. This is a local finite contract, not a native marketing-platform connector or production guarantee. [Architecture and execution boundaries](docs/activation-assurance.md).
 
-![Audience Operations running against local PostgreSQL and the independent receiver](docs/evidence/activation-assurance/run02/browser/operations-desktop.png)
+![Modernized Temporal Audience Operations Console — Bitemporal Chronological Desk](docs/evidence/console-redesign/after-people-1440.png)
+
+*Fresh presentation capture of the modernized operations console ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [run02 desktop screenshot](docs/evidence/activation-assurance/run02/browser/operations-desktop.png).*
 
 [Executed scenario, independent oracle and browser evidence](docs/evidence/activation-assurance/README.md).
 
