@@ -1,0 +1,107 @@
+{
+  "format": "console-redesign-presentation/v1",
+  "classification": "Presentation preview assets \u2014 distinct from preserved historical acceptance evidence",
+  "captured_at": "2026-12-29T05:35:29.879133+00:00",
+  "browser": "Chromium 140.0.7339.16",
+  "baseline_commit": "1b44e4759a39f0b14dcad3dfe0d1e217b7fdbb5d",
+  "baseline_web_sha256": {
+    "src/audience_ops/web/index.html": "7ae1c93ec9a643bd77ea4da7f1221ac5089a07930c0b5a2db67b9f07b3caf43f",
+    "src/audience_ops/web/style.css": "b9b001f99ae77196523ab938ae59498758089ac346c4ced01c628e9aaae3bd22",
+    "src/audience_ops/web/app.js": "b4b61a7d829a82d6743c0563ced8166535029fdc3260f83b1390d8a254df3acc"
+  },
+  "current_web_sha256": {
+    "src/audience_ops/web/index.html": "3585879dd986008d7773c0546c4d79e3bd25ce1983c5b48855522e7c9adb0db5",
+    "src/audience_ops/web/style.css": "c9e85003b00572972cc4937188745507836e71795de66d0042cb636262379905",
+    "src/audience_ops/web/app.js": "8aa0384f203c82751bf71c6535d9219a72c79bd5e8f118a0b4598a097f722a95"
+  },
+  "synthetic": true,
+  "native_vendor_calls": 0,
+  "historical_acceptance_preserved_byte_for_byte": [
+    "docs/evidence/activation-assurance/run01",
+    "docs/evidence/activation-assurance/run02",
+    "docs/evidence/activation-assurance/original-files.json"
+  ],
+  "captures": {
+    "before-people-1440.png": {
+      "variant": "before",
+      "view": "people",
+      "brand": "atlas",
+      "width": 1440,
+      "height": 1200,
+      "sha256": "69a3099b36a648b30d279ec6295e4391b7db4c68355a73ff86447eae3db94960",
+      "bytes": 108000
+    },
+    "before-delivery-1440.png": {
+      "variant": "before",
+      "view": "delivery",
+      "brand": "atlas",
+      "width": 1440,
+      "height": 1200,
+      "sha256": "8f379047bca4a7a1722c7b62ef2fbe90aecdb30d6d41aea6e1956518f9ea2655",
+      "bytes": 122617
+    },
+    "after-people-1440.png": {
+      "variant": "after",
+      "view": "people",
+      "brand": "atlas",
+      "width": 1440,
+      "height": 1200,
+      "sha256": "3eca7e78613acdd74b56869dd96863024791cb9a16e47595a747d7289b9d5c8b",
+      "bytes": 160806
+    },
+    "after-delivery-1440.png": {
+      "variant": "after",
+      "view": "delivery",
+      "brand": "atlas",
+      "width": 1440,
+      "height": 1200,
+      "sha256": "45e1495b2b46a5c26da57d9dd85e8922c45f33e5abe9bc561dba4f7deb6e8618",
+      "bytes": 199139
+    },
+    "after-history-1440.png": {
+      "variant": "after",
+      "view": "history",
+      "brand": "atlas",
+      "width": 1440,
+      "height": 1200,
+      "sha256": "dc34ccce02536f896676c392cb525e512480407a2c3230d851df9777c528b49b",
+      "bytes": 158706
+    },
+    "after-reconcile-1440.png": {
+      "variant": "after",
+      "view": "reconcile",
+      "brand": "atlas",
+      "width": 1440,
+      "height": 1200,
+      "sha256": "901e3203532dd2b7fec8bf1d5936205af9d3a2cf3dd742d969fd3e63c9d977e7",
+      "bytes": 165831
+    },
+    "after-proof-1440.png": {
+      "variant": "after",
+      "view": "proof",
+      "brand": "atlas",
+      "width": 1440,
+      "height": 1200,
+      "sha256": "d2303e30898d39863e44d85f47cdf862ac1c0605186d427633e4d0b0fed9f3ba",
+      "bytes": 106081
+    },
+    "after-mobile-people-390.png": {
+      "variant": "after",
+      "view": "people",
+      "brand": "atlas",
+      "width": 390,
+      "height": 844,
+      "sha256": "60831e67e2d8eba91bb57bc490e8d95bf6a70e610a6908a18078b759614abc8e",
+      "bytes": 49130
+    },
+    "after-mobile-people-320.png": {
+      "variant": "after",
+      "view": "people",
+      "brand": "atlas",
+      "width": 320,
+      "height": 844,
+      "sha256": "a1988ce482976e6e52e6d2d5f64ca1e2ff913ca4b9edd6ca415ba577d998b984",
+      "bytes": 46598
+    }
+  }
+}
