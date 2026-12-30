@@ -17,11 +17,21 @@ The independent raw-source oracle compares **164 historical decision rows and 20
 
 The scenario deliberately leaves blocked, uncertain and exhausted histories visible. It verifies three bounded POST reservations, unknown-readback exhaustion without an unsafe POST, a genuine worker exit after receiver commit, historical reconciliation after permission withdrawal, protective removals, and a receiver sequence fence that prevents old delivery from resurrecting membership.
 
-## Inspect the actual console
+## Current console presentation
 
-![Original/restated audience decisions and current permission](run02/browser/operations-desktop.png)
+![Modernized Temporal Audience Governance Console — People & Permissions](../console-redesign/after-people-1440.png)
 
-[Delivery and recovery desktop capture](run02/browser/delivery-desktop.png) · [Mobile source-and-controls capture](run02/browser/operations-mobile.png)
+![Modernized Delivery Journal & Independent Receipt Recovery](../console-redesign/after-delivery-1440.png)
+
+*Current presentation captures of the modernized read-only console against verified synthetic fixture state ([full before/after gallery & provenance](../console-redesign/README.md)): [Independent Reconciliation](../console-redesign/after-reconcile-1440.png) · [Temporal History](../console-redesign/after-history-1440.png) · [Mobile 390px](../console-redesign/after-mobile-people-390.png) · [Mobile 320px](../console-redesign/after-mobile-people-320.png).*
+
+<details>
+<summary><strong>Historical acceptance captures (original UI, preserved byte-for-byte — run02)</strong></summary>
+
+Original Chromium captures from `run02` (`browser.json`, preserved unchanged):
+[Original/restated audience decisions desktop](run02/browser/operations-desktop.png) · [Delivery and recovery desktop](run02/browser/delivery-desktop.png) · [Mobile source-and-controls](run02/browser/operations-mobile.png).
+
+</details>
 
 The screenshots come directly from the real running console. They contain no fabricated overlays or manually changed outcomes. The read-only receipt control queries both the receiver receipt and its separate persisted business record; it does not authorize a new action.
 
