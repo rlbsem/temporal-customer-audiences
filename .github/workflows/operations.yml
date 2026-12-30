@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   native-postgres:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     services:
       postgres:
@@ -52,7 +52,7 @@ jobs:
               print(p.name, text[-7000:])
           PY
   compose:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       COMPOSE_PROJECT_NAME: audience-acceptance-${{ github.run_id }}-${{ github.run_attempt }}

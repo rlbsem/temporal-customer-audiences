@@ -15,7 +15,11 @@ WEB_REDESIGN_FILES = {
     "src/audience_ops/web/style.css",
     "src/audience_ops/web/app.js",
 }
-REDESIGN_CHECKERS = {"scripts/check_operations.py"}
+REDESIGN_CHECKERS = {
+    "scripts/check_operations.py",
+    ".github/workflows/operations.yml",
+    ".github/workflows/verify.yml",
+}
 
 
 def sha(path):
